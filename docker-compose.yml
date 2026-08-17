@@ -1,0 +1,132 @@
+# Paniisan IPL Development Environment
+#
+# Services:
+# - app (Next.js) on http://localhost:3000
+# - db (MariaDB) on localhost:3306 (development only)
+# - minio (MinIO S3 storage) on http://localhost:9000
+# - minio-init (bucket initialization, runs once)
+#
+# Persistent volumes are preserved after `docker compose down`:
+# - mariadb_data: Application database
+# - minio_data: Object storage
+#
+# To restart with fresh data: docker compose down -v && docker compose up -d
+#
+# IMPORTANT: This configuration is development-only. Production deployments
+# must not expose port 3306 or the MinIO console without proper security controls.
+
+services:
+  # Next.js Application
+  # Development server with live code reloading via bind mount (.:/app)
+  # The bind mount is relative and portable across different machines
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: paniisan-app
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: development
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      DATABASE_URL: mysql://paniisan:paniisan_dev_password@db:3306/paniisan
+      AUTH_SECRET: your_auth_secret_here
+      AUTH_URL: http://localhost:3000
+      MINIO_ENDPOINT: minio
+      MINIO_PORT: 9000
+      MINIO_ACCESS_KEY: minioadmin
+      MINIO_SECRET_KEY: minioadmin_dev_password
+      MINIO_BUCKET: paniisan
+      MINIO_USE_SSL: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+      minio:
+        condition: service_started
+    networks:
+      - paniisan-network
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    restart: unless-stopped
+    command: npm run dev
+
+  # MariaDB Database
+  # ⚠️  Development-only: Port 3306 is exposed for local development.
+  # In production, do NOT expose this port to the internet. Use a reverse proxy
+  # and firewall rules to restrict database access to application containers only.
+  db:
+    image: mariadb:11.4
+    container_name: paniisan-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root_dev_password
+      MYSQL_DATABASE: paniisan
+      MYSQL_USER: paniisan
+      MYSQL_PASSWORD: paniisan_dev_password
+    ports:
+      - "3306:3306" # Development only: remove in production
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks:
+      - paniisan-network
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # MinIO Object Storage
+  # S3-compatible storage for application data (receipts, avatars, etc.)
+  # ⚠️ PRODUCTION: Must pin to a specific release for reproducibility.
+  # Available releases: https://hub.docker.com/r/minio/minio/tags
+  # Format: RELEASE.YYYY-MM-DDTHH-MM-SSZ (check Docker Hub for available versions)
+  minio:
+    image: minio/minio:RELEASE.2025-07-23T15-54-02Z
+    container_name: paniisan-minio
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin_dev_password
+    ports:
+      - "9000:9000" # S3 API
+      - "9001:9001" # Console (development only)
+    volumes:
+      - minio_data:/data
+    networks:
+      - paniisan-network
+    command: server /data --console-address ":9001"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # MinIO Bucket Initialization (development only)
+  # Creates the 'paniisan' bucket if it does not exist
+  minio-init:
+    image: minio/mc:RELEASE.2025-07-21T05-28-08Z
+    container_name: paniisan-minio-init
+    depends_on:
+      minio:
+        condition: service_healthy
+    networks:
+      - paniisan-network
+    entrypoint: >
+      /bin/sh -c "
+      /usr/bin/mc alias set minio http://minio:9000 minioadmin minioadmin_dev_password &&
+      /usr/bin/mc mb minio/paniisan --ignore-existing &&
+      exit 0
+      "
+    restart: "no"
+
+volumes:
+  mariadb_data:
+    driver: local
+  minio_data:
+    driver: local
+
+networks:
+  paniisan-network:
+    driver: bridge
