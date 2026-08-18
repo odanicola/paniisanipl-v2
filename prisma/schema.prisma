@@ -1,0 +1,124 @@
+// Paniisan IPL Database Schema
+// Database: MariaDB 11.4
+// ORM: Prisma
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+// User role enumeration
+enum UserRole {
+  user
+  officer
+  administrator
+}
+
+// Transaction status enumeration
+enum TransactionStatus {
+  pending
+  approved
+  rejected
+}
+
+// User model represents a resident/account holder
+model User {
+  id              String   @id @default(cuid())
+  email           String   @unique
+  passwordHash    String
+  fullName        String
+  houseNumber     String
+  role            UserRole @default(user)
+  isActive        Boolean  @default(true)
+  avatarObjectKey String?
+
+  // Relationships
+  transactions         Transaction[]
+  approvedTransactions Transaction[] @relation("ApprovedBy")
+  rejectedTransactions Transaction[] @relation("RejectedBy")
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Indexes
+  @@index([houseNumber])
+  @@index([isActive])
+}
+
+// PaymentType represents a category of payments
+// e.g. Iuran Sosial, Iuran Sampah, Iuran Keamanan
+model PaymentType {
+  id   String @id @default(cuid())
+  name String @unique
+
+  // Relationships
+  transactionPaymentTypes TransactionPaymentType[]
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Transaction represents a payment/receipt submitted by a user
+model Transaction {
+  id     String @id @default(cuid())
+  userId String
+
+  // Payment details
+  amount       Decimal  @db.Decimal(10, 2)
+  transferDate DateTime
+
+  // Receipt file metadata
+  receiptObjectKey    String
+  receiptOriginalName String
+  receiptMimeType     String
+  receiptSize         Int
+
+  // Status and audit trail
+  status     TransactionStatus @default(pending)
+
+  approvedBy String?
+  approvedAt DateTime?
+
+  rejectedBy String?
+  rejectedAt DateTime?
+
+  // Relationships
+  // Do not cascade-delete financial transaction history
+  // when a user account is removed.
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  approvedByUser User? @relation("ApprovedBy", fields: [approvedBy], references: [id], onDelete: SetNull)
+
+  rejectedByUser User? @relation("RejectedBy", fields: [rejectedBy], references: [id], onDelete: SetNull)
+
+  paymentTypes TransactionPaymentType[]
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Indexes
+  @@index([userId])
+  @@index([status])
+  @@index([transferDate])
+  @@index([createdAt])
+}
+
+// Junction table connecting transactions to payment types
+model TransactionPaymentType {
+  transactionId String
+  paymentTypeId String
+
+  transaction Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+
+  paymentType PaymentType @relation(fields: [paymentTypeId], references: [id], onDelete: Cascade)
+
+  @@id([transactionId, paymentTypeId])
+  @@index([paymentTypeId])
+}

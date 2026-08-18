@@ -1,0 +1,119 @@
+// Paniisan IPL Database Schema
+// This schema defines the core data models for the residential payment application.
+// Database: MariaDB 11.4
+// ORM: Prisma
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated/client"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+// User role enumeration
+enum UserRole {
+  user
+  officer
+  administrator
+}
+
+// Transaction status enumeration
+enum TransactionStatus {
+  pending
+  approved
+  rejected
+}
+
+// User model represents a resident/account holder
+model User {
+  id              String   @id @default(cuid())
+  email           String   @unique
+  passwordHash    String
+  fullName        String
+  houseNumber     String
+  role            UserRole @default(user)
+  isActive        Boolean  @default(true)
+  avatarObjectKey String? // MinIO object key for avatar image (private)
+
+  // Relationships
+  transactions         Transaction[]
+  approvedTransactions Transaction[] @relation("ApprovedBy")
+  rejectedTransactions Transaction[] @relation("RejectedBy")
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Indexes
+  @@index([email])
+  @@index([houseNumber])
+  @@index([isActive])
+}
+
+// PaymentType represents a category of payments (e.g., sosial, sampah, keamanan)
+model PaymentType {
+  id   String @id @default(cuid())
+  name String @unique
+
+  // Relationships
+  transactionPaymentTypes TransactionPaymentType[]
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Transaction represents a payment/receipt submitted by a user
+model Transaction {
+  id     String @id @default(cuid())
+  userId String
+
+  // Payment details
+  amount       Decimal  @db.Decimal(10, 2) // Currency: stored as Decimal to avoid floating-point errors
+  transferDate DateTime
+
+  // Receipt file metadata
+  receiptObjectKey    String // MinIO object key (private)
+  receiptOriginalName String
+  receiptMimeType     String
+  receiptSize         Int // File size in bytes
+
+  // Status and audit trail
+  status     TransactionStatus @default(pending)
+  approvedBy String? // User ID who approved
+  approvedAt DateTime?
+  rejectedBy String? // User ID who rejected
+  rejectedAt DateTime?
+
+  // Relationships
+  user           User                     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  approvedByUser User?                    @relation("ApprovedBy", fields: [approvedBy], references: [id], onDelete: SetNull)
+  rejectedByUser User?                    @relation("RejectedBy", fields: [rejectedBy], references: [id], onDelete: SetNull)
+  paymentTypes   TransactionPaymentType[]
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Indexes
+  @@index([userId])
+  @@index([status])
+  @@index([transferDate])
+  @@index([createdAt])
+}
+
+// TransactionPaymentType is a junction table connecting transactions to payment types (many-to-many)
+model TransactionPaymentType {
+  transactionId String
+  paymentTypeId String
+
+  // Relationships
+  transaction Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  paymentType PaymentType @relation(fields: [paymentTypeId], references: [id], onDelete: Cascade)
+
+  // Composite primary key
+  @@id([transactionId, paymentTypeId])
+  @@index([paymentTypeId])
+}

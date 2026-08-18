@@ -27,10 +27,9 @@ services:
     ports:
       - "3000:3000"
     environment:
-      NODE_ENV: development
       NEXT_PUBLIC_APP_URL: http://localhost:3000
       DATABASE_URL: mysql://paniisan:paniisan_dev_password@db:3306/paniisan
-      AUTH_SECRET: your_auth_secret_here
+      AUTH_SECRET: 82SNUxwrSyXc4kOOptQq0v0sQ9jCkmJ1jAo5wnW6Hi4=
       AUTH_URL: http://localhost:3000
       MINIO_ENDPOINT: minio
       MINIO_PORT: 9000
@@ -38,6 +37,11 @@ services:
       MINIO_SECRET_KEY: minioadmin_dev_password
       MINIO_BUCKET: paniisan
       MINIO_USE_SSL: "false"
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: paniisan
+      DB_PASSWORD: paniisan_dev_password
+      DB_NAME: paniisan
     depends_on:
       db:
         condition: service_healthy
