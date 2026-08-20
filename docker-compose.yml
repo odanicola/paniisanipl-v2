@@ -42,6 +42,7 @@ services:
       DB_USER: paniisan
       DB_PASSWORD: paniisan_dev_password
       DB_NAME: paniisan
+      OCR_SERVICE_URL: http://ocr:8000
     depends_on:
       db:
         condition: service_healthy
@@ -124,6 +125,14 @@ services:
       exit 0
       "
     restart: "no"
+
+  ocr:
+    container_name: paniisan-ocr
+    build:
+      context: ./ocr
+    restart: unless-stopped
+    networks:
+      - paniisan-network
 
 volumes:
   mariadb_data:

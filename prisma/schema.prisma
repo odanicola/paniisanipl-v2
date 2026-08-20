@@ -88,6 +88,8 @@ model Transaction {
   rejectedBy String?
   rejectedAt DateTime?
 
+  rejectionReason String? @db.Text
+
   // Relationships
   // Do not cascade-delete financial transaction history
   // when a user account is removed.

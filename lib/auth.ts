@@ -31,3 +31,17 @@ export async function requireRole(
 
   return user;
 }
+
+export async function requireAdministrator() {
+  const user = await getCurrentUser();
+
+  if (!user) {
+    return null;
+  }
+
+  if (user.role !== "administrator") {
+    return null;
+  }
+
+  return user;
+}
