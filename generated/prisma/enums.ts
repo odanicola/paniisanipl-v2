@@ -25,3 +25,12 @@ export const TransactionStatus = {
 } as const
 
 export type TransactionStatus = (typeof TransactionStatus)[keyof typeof TransactionStatus]
+
+
+export const TransactionAuditAction = {
+  created: 'created',
+  approved: 'approved',
+  rejected: 'rejected'
+} as const
+
+export type TransactionAuditAction = (typeof TransactionAuditAction)[keyof typeof TransactionAuditAction]

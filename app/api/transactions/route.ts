@@ -8,17 +8,129 @@ const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
 const ALLOWED_MIME_TYPES = ["image/jpeg", "image/png"];
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
     const user = await requireAuth();
 
+    const { searchParams } = new URL(request.url);
+
+    const search = searchParams.get("search")?.trim() ?? "";
+
+    const statusParam = searchParams.get("status") ?? "";
+
+    const dateFromParam = searchParams.get("dateFrom") ?? "";
+
+    const dateToParam = searchParams.get("dateTo") ?? "";
+
+    const pageParam = Number(searchParams.get("page") ?? "1");
+
+    const limitParam = Number(searchParams.get("limit") ?? "10");
+
+    const page =
+      Number.isFinite(pageParam) && pageParam > 0 ? Math.floor(pageParam) : 1;
+
+    const limit =
+      Number.isFinite(limitParam) && limitParam > 0
+        ? Math.min(Math.floor(limitParam), 100)
+        : 10;
+
+    /*
+     * Build date filter.
+     *
+     * We use transferDate because this represents
+     * the actual date of the payment.
+     */
+    let transferDateFilter:
+      | {
+          gte?: Date;
+          lte?: Date;
+        }
+      | undefined;
+
+    if (dateFromParam || dateToParam) {
+      transferDateFilter = {};
+
+      if (dateFromParam) {
+        const dateFrom = new Date(`${dateFromParam}T00:00:00.000`);
+
+        if (!Number.isNaN(dateFrom.getTime())) {
+          transferDateFilter.gte = dateFrom;
+        }
+      }
+
+      if (dateToParam) {
+        const dateTo = new Date(`${dateToParam}T23:59:59.999`);
+
+        if (!Number.isNaN(dateTo.getTime())) {
+          transferDateFilter.lte = dateTo;
+        }
+      }
+    }
+
+    /*
+     * Build search filter.
+     *
+     * If search is numeric, search by amount.
+     * Otherwise, search by payment type name.
+     */
+    let searchFilter = {};
+
+    if (search) {
+      const numericSearch = Number(search.replace(/[^\d.-]/g, ""));
+
+      const isNumericSearch =
+        search.replace(/[^\d]/g, "").length > 0 &&
+        Number.isFinite(numericSearch);
+
+      if (isNumericSearch) {
+        searchFilter = {
+          amount: numericSearch,
+        };
+      } else {
+        searchFilter = {
+          paymentTypes: {
+            some: {
+              paymentType: {
+                name: {
+                  contains: search,
+                },
+              },
+            },
+          },
+        };
+      }
+    }
+
+    const where = {
+      userId: user.id,
+
+      ...(statusParam &&
+      ["pending", "approved", "rejected"].includes(statusParam)
+        ? {
+            status: statusParam as "pending" | "approved" | "rejected",
+          }
+        : {}),
+
+      ...(transferDateFilter
+        ? {
+            transferDate: transferDateFilter,
+          }
+        : {}),
+
+      ...searchFilter,
+    };
+
+    const total = await prisma.transaction.count({
+      where,
+    });
+
     const transactions = await prisma.transaction.findMany({
-      where: {
-        userId: user.id,
-      },
+      where,
       orderBy: {
         createdAt: "desc",
       },
+      skip: (page - 1) * limit,
+      take: limit,
       include: {
         paymentTypes: {
           include: {
@@ -28,8 +140,17 @@ export async function GET() {
       },
     });
 
+    const totalPages = Math.ceil(total / limit);
+
     return NextResponse.json({
+      success: true,
       transactions,
+      pagination: {
+        page,
+        limit,
+        total,
+        totalPages,
+      },
     });
   } catch (error) {
     if (error instanceof Error && error.message === "UNAUTHORIZED") {
@@ -228,38 +349,45 @@ export async function POST(request: Request) {
     /*
      * Create transaction.
      */
-    const transaction = await prisma.transaction.create({
-      data: {
-        userId: user.id,
+    const transaction = await prisma.$transaction(async (tx) => {
+      const createdTransaction = await tx.transaction.create({
+        data: {
+          userId: user.id,
+          amount,
+          transferDate,
+          receiptObjectKey: objectKey,
+          receiptOriginalName: receipt.name,
+          receiptMimeType: receipt.type,
+          receiptSize: receipt.size,
+          status: "pending",
 
-        amount,
-
-        transferDate,
-
-        receiptObjectKey: objectKey,
-
-        receiptOriginalName: receipt.name,
-
-        receiptMimeType: receipt.type,
-
-        receiptSize: receipt.size,
-
-        status: "pending",
-
-        paymentTypes: {
-          create: paymentTypeIds.map((paymentTypeId) => ({
-            paymentTypeId,
-          })),
-        },
-      },
-
-      include: {
-        paymentTypes: {
-          include: {
-            paymentType: true,
+          paymentTypes: {
+            create: paymentTypeIds.map((paymentTypeId) => ({
+              paymentTypeId,
+            })),
           },
         },
-      },
+
+        include: {
+          paymentTypes: {
+            include: {
+              paymentType: true,
+            },
+          },
+        },
+      });
+
+      await tx.transactionAuditLog.create({
+        data: {
+          transactionId: createdTransaction.id,
+          actorId: user.id,
+          action: "created",
+          previousStatus: null,
+          newStatus: "pending",
+        },
+      });
+
+      return createdTransaction;
     });
 
     return NextResponse.json(

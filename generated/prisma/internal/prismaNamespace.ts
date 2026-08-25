@@ -400,6 +400,7 @@ export const ModelName = {
   User: 'User',
   PaymentType: 'PaymentType',
   Transaction: 'Transaction',
+  TransactionAuditLog: 'TransactionAuditLog',
   TransactionPaymentType: 'TransactionPaymentType'
 } as const
 
@@ -416,7 +417,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "paymentType" | "transaction" | "transactionPaymentType"
+    modelProps: "user" | "paymentType" | "transaction" | "transactionAuditLog" | "transactionPaymentType"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -618,6 +619,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    TransactionAuditLog: {
+      payload: Prisma.$TransactionAuditLogPayload<ExtArgs>
+      fields: Prisma.TransactionAuditLogFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TransactionAuditLogFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransactionAuditLogPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TransactionAuditLogFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransactionAuditLogPayload>
+        }
+        findFirst: {
+          args: Prisma.TransactionAuditLogFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransactionAuditLogPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TransactionAuditLogFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransactionAuditLogPayload>
+        }
+        findMany: {
+          args: Prisma.TransactionAuditLogFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransactionAuditLogPayload>[]
+        }
+        create: {
+          args: Prisma.TransactionAuditLogCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransactionAuditLogPayload>
+        }
+        createMany: {
+          args: Prisma.TransactionAuditLogCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.TransactionAuditLogDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransactionAuditLogPayload>
+        }
+        update: {
+          args: Prisma.TransactionAuditLogUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransactionAuditLogPayload>
+        }
+        deleteMany: {
+          args: Prisma.TransactionAuditLogDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TransactionAuditLogUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.TransactionAuditLogUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransactionAuditLogPayload>
+        }
+        aggregate: {
+          args: Prisma.TransactionAuditLogAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTransactionAuditLog>
+        }
+        groupBy: {
+          args: Prisma.TransactionAuditLogGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TransactionAuditLogGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TransactionAuditLogCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TransactionAuditLogCountAggregateOutputType> | number
+        }
+      }
+    }
     TransactionPaymentType: {
       payload: Prisma.$TransactionPaymentTypePayload<ExtArgs>
       fields: Prisma.TransactionPaymentTypeFieldRefs
@@ -763,11 +830,26 @@ export const TransactionScalarFieldEnum = {
   approvedAt: 'approvedAt',
   rejectedBy: 'rejectedBy',
   rejectedAt: 'rejectedAt',
+  rejectionReason: 'rejectionReason',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type TransactionScalarFieldEnum = (typeof TransactionScalarFieldEnum)[keyof typeof TransactionScalarFieldEnum]
+
+
+export const TransactionAuditLogScalarFieldEnum = {
+  id: 'id',
+  transactionId: 'transactionId',
+  actorId: 'actorId',
+  action: 'action',
+  previousStatus: 'previousStatus',
+  newStatus: 'newStatus',
+  reason: 'reason',
+  createdAt: 'createdAt'
+} as const
+
+export type TransactionAuditLogScalarFieldEnum = (typeof TransactionAuditLogScalarFieldEnum)[keyof typeof TransactionAuditLogScalarFieldEnum]
 
 
 export const TransactionPaymentTypeScalarFieldEnum = {
@@ -821,10 +903,21 @@ export const TransactionOrderByRelevanceFieldEnum = {
   receiptOriginalName: 'receiptOriginalName',
   receiptMimeType: 'receiptMimeType',
   approvedBy: 'approvedBy',
-  rejectedBy: 'rejectedBy'
+  rejectedBy: 'rejectedBy',
+  rejectionReason: 'rejectionReason'
 } as const
 
 export type TransactionOrderByRelevanceFieldEnum = (typeof TransactionOrderByRelevanceFieldEnum)[keyof typeof TransactionOrderByRelevanceFieldEnum]
+
+
+export const TransactionAuditLogOrderByRelevanceFieldEnum = {
+  id: 'id',
+  transactionId: 'transactionId',
+  actorId: 'actorId',
+  reason: 'reason'
+} as const
+
+export type TransactionAuditLogOrderByRelevanceFieldEnum = (typeof TransactionAuditLogOrderByRelevanceFieldEnum)[keyof typeof TransactionAuditLogOrderByRelevanceFieldEnum]
 
 
 export const TransactionPaymentTypeOrderByRelevanceFieldEnum = {
@@ -887,6 +980,13 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'TransactionStatus'
  */
 export type EnumTransactionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TransactionStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'TransactionAuditAction'
+ */
+export type EnumTransactionAuditActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TransactionAuditAction'>
     
 
 
@@ -1050,6 +1150,7 @@ export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   paymentType?: Prisma.PaymentTypeOmit
   transaction?: Prisma.TransactionOmit
+  transactionAuditLog?: Prisma.TransactionAuditLogOmit
   transactionPaymentType?: Prisma.TransactionPaymentTypeOmit
 }
 

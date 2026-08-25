@@ -236,6 +236,40 @@ export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
 }
 
+export type EnumTransactionAuditActionFilter<$PrismaModel = never> = {
+  equals?: $Enums.TransactionAuditAction | Prisma.EnumTransactionAuditActionFieldRefInput<$PrismaModel>
+  in?: $Enums.TransactionAuditAction[]
+  notIn?: $Enums.TransactionAuditAction[]
+  not?: Prisma.NestedEnumTransactionAuditActionFilter<$PrismaModel> | $Enums.TransactionAuditAction
+}
+
+export type EnumTransactionStatusNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.TransactionStatus | Prisma.EnumTransactionStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.TransactionStatus[] | null
+  notIn?: $Enums.TransactionStatus[] | null
+  not?: Prisma.NestedEnumTransactionStatusNullableFilter<$PrismaModel> | $Enums.TransactionStatus | null
+}
+
+export type EnumTransactionAuditActionWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TransactionAuditAction | Prisma.EnumTransactionAuditActionFieldRefInput<$PrismaModel>
+  in?: $Enums.TransactionAuditAction[]
+  notIn?: $Enums.TransactionAuditAction[]
+  not?: Prisma.NestedEnumTransactionAuditActionWithAggregatesFilter<$PrismaModel> | $Enums.TransactionAuditAction
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTransactionAuditActionFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTransactionAuditActionFilter<$PrismaModel>
+}
+
+export type EnumTransactionStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TransactionStatus | Prisma.EnumTransactionStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.TransactionStatus[] | null
+  notIn?: $Enums.TransactionStatus[] | null
+  not?: Prisma.NestedEnumTransactionStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.TransactionStatus | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTransactionStatusNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTransactionStatusNullableFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[]
@@ -473,6 +507,40 @@ export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumTransactionAuditActionFilter<$PrismaModel = never> = {
+  equals?: $Enums.TransactionAuditAction | Prisma.EnumTransactionAuditActionFieldRefInput<$PrismaModel>
+  in?: $Enums.TransactionAuditAction[]
+  notIn?: $Enums.TransactionAuditAction[]
+  not?: Prisma.NestedEnumTransactionAuditActionFilter<$PrismaModel> | $Enums.TransactionAuditAction
+}
+
+export type NestedEnumTransactionStatusNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.TransactionStatus | Prisma.EnumTransactionStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.TransactionStatus[] | null
+  notIn?: $Enums.TransactionStatus[] | null
+  not?: Prisma.NestedEnumTransactionStatusNullableFilter<$PrismaModel> | $Enums.TransactionStatus | null
+}
+
+export type NestedEnumTransactionAuditActionWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TransactionAuditAction | Prisma.EnumTransactionAuditActionFieldRefInput<$PrismaModel>
+  in?: $Enums.TransactionAuditAction[]
+  notIn?: $Enums.TransactionAuditAction[]
+  not?: Prisma.NestedEnumTransactionAuditActionWithAggregatesFilter<$PrismaModel> | $Enums.TransactionAuditAction
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTransactionAuditActionFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTransactionAuditActionFilter<$PrismaModel>
+}
+
+export type NestedEnumTransactionStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TransactionStatus | Prisma.EnumTransactionStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.TransactionStatus[] | null
+  notIn?: $Enums.TransactionStatus[] | null
+  not?: Prisma.NestedEnumTransactionStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.TransactionStatus | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTransactionStatusNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTransactionStatusNullableFilter<$PrismaModel>
 }
 
 

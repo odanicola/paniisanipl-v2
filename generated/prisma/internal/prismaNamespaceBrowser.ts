@@ -54,6 +54,7 @@ export const ModelName = {
   User: 'User',
   PaymentType: 'PaymentType',
   Transaction: 'Transaction',
+  TransactionAuditLog: 'TransactionAuditLog',
   TransactionPaymentType: 'TransactionPaymentType'
 } as const
 
@@ -113,11 +114,26 @@ export const TransactionScalarFieldEnum = {
   approvedAt: 'approvedAt',
   rejectedBy: 'rejectedBy',
   rejectedAt: 'rejectedAt',
+  rejectionReason: 'rejectionReason',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type TransactionScalarFieldEnum = (typeof TransactionScalarFieldEnum)[keyof typeof TransactionScalarFieldEnum]
+
+
+export const TransactionAuditLogScalarFieldEnum = {
+  id: 'id',
+  transactionId: 'transactionId',
+  actorId: 'actorId',
+  action: 'action',
+  previousStatus: 'previousStatus',
+  newStatus: 'newStatus',
+  reason: 'reason',
+  createdAt: 'createdAt'
+} as const
+
+export type TransactionAuditLogScalarFieldEnum = (typeof TransactionAuditLogScalarFieldEnum)[keyof typeof TransactionAuditLogScalarFieldEnum]
 
 
 export const TransactionPaymentTypeScalarFieldEnum = {
@@ -171,10 +187,21 @@ export const TransactionOrderByRelevanceFieldEnum = {
   receiptOriginalName: 'receiptOriginalName',
   receiptMimeType: 'receiptMimeType',
   approvedBy: 'approvedBy',
-  rejectedBy: 'rejectedBy'
+  rejectedBy: 'rejectedBy',
+  rejectionReason: 'rejectionReason'
 } as const
 
 export type TransactionOrderByRelevanceFieldEnum = (typeof TransactionOrderByRelevanceFieldEnum)[keyof typeof TransactionOrderByRelevanceFieldEnum]
+
+
+export const TransactionAuditLogOrderByRelevanceFieldEnum = {
+  id: 'id',
+  transactionId: 'transactionId',
+  actorId: 'actorId',
+  reason: 'reason'
+} as const
+
+export type TransactionAuditLogOrderByRelevanceFieldEnum = (typeof TransactionAuditLogOrderByRelevanceFieldEnum)[keyof typeof TransactionAuditLogOrderByRelevanceFieldEnum]
 
 
 export const TransactionPaymentTypeOrderByRelevanceFieldEnum = {

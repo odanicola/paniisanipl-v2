@@ -225,6 +225,7 @@ export type UserWhereInput = {
   transactions?: Prisma.TransactionListRelationFilter
   approvedTransactions?: Prisma.TransactionListRelationFilter
   rejectedTransactions?: Prisma.TransactionListRelationFilter
+  auditLogs?: Prisma.TransactionAuditLogListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -241,6 +242,7 @@ export type UserOrderByWithRelationInput = {
   transactions?: Prisma.TransactionOrderByRelationAggregateInput
   approvedTransactions?: Prisma.TransactionOrderByRelationAggregateInput
   rejectedTransactions?: Prisma.TransactionOrderByRelationAggregateInput
+  auditLogs?: Prisma.TransactionAuditLogOrderByRelationAggregateInput
   _relevance?: Prisma.UserOrderByRelevanceInput
 }
 
@@ -261,6 +263,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   transactions?: Prisma.TransactionListRelationFilter
   approvedTransactions?: Prisma.TransactionListRelationFilter
   rejectedTransactions?: Prisma.TransactionListRelationFilter
+  auditLogs?: Prisma.TransactionAuditLogListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -309,6 +312,7 @@ export type UserCreateInput = {
   transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
   approvedTransactions?: Prisma.TransactionCreateNestedManyWithoutApprovedByUserInput
   rejectedTransactions?: Prisma.TransactionCreateNestedManyWithoutRejectedByUserInput
+  auditLogs?: Prisma.TransactionAuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -325,6 +329,7 @@ export type UserUncheckedCreateInput = {
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
   approvedTransactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutApprovedByUserInput
   rejectedTransactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  auditLogs?: Prisma.TransactionAuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserUpdateInput = {
@@ -341,6 +346,7 @@ export type UserUpdateInput = {
   transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
   approvedTransactions?: Prisma.TransactionUpdateManyWithoutApprovedByUserNestedInput
   rejectedTransactions?: Prisma.TransactionUpdateManyWithoutRejectedByUserNestedInput
+  auditLogs?: Prisma.TransactionAuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -357,6 +363,7 @@ export type UserUncheckedUpdateInput = {
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
   approvedTransactions?: Prisma.TransactionUncheckedUpdateManyWithoutApprovedByUserNestedInput
   rejectedTransactions?: Prisma.TransactionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  auditLogs?: Prisma.TransactionAuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -519,6 +526,20 @@ export type UserUpdateOneWithoutRejectedTransactionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRejectedTransactionsInput, Prisma.UserUpdateWithoutRejectedTransactionsInput>, Prisma.UserUncheckedUpdateWithoutRejectedTransactionsInput>
 }
 
+export type UserCreateNestedOneWithoutAuditLogsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuditLogsInput, Prisma.UserUncheckedCreateWithoutAuditLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuditLogsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAuditLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuditLogsInput, Prisma.UserUncheckedCreateWithoutAuditLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuditLogsInput
+  upsert?: Prisma.UserUpsertWithoutAuditLogsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuditLogsInput, Prisma.UserUpdateWithoutAuditLogsInput>, Prisma.UserUncheckedUpdateWithoutAuditLogsInput>
+}
+
 export type UserCreateWithoutTransactionsInput = {
   id?: string
   email: string
@@ -532,6 +553,7 @@ export type UserCreateWithoutTransactionsInput = {
   updatedAt?: Date | string
   approvedTransactions?: Prisma.TransactionCreateNestedManyWithoutApprovedByUserInput
   rejectedTransactions?: Prisma.TransactionCreateNestedManyWithoutRejectedByUserInput
+  auditLogs?: Prisma.TransactionAuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutTransactionsInput = {
@@ -547,6 +569,7 @@ export type UserUncheckedCreateWithoutTransactionsInput = {
   updatedAt?: Date | string
   approvedTransactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutApprovedByUserInput
   rejectedTransactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  auditLogs?: Prisma.TransactionAuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutTransactionsInput = {
@@ -567,6 +590,7 @@ export type UserCreateWithoutApprovedTransactionsInput = {
   updatedAt?: Date | string
   transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
   rejectedTransactions?: Prisma.TransactionCreateNestedManyWithoutRejectedByUserInput
+  auditLogs?: Prisma.TransactionAuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutApprovedTransactionsInput = {
@@ -582,6 +606,7 @@ export type UserUncheckedCreateWithoutApprovedTransactionsInput = {
   updatedAt?: Date | string
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
   rejectedTransactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  auditLogs?: Prisma.TransactionAuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutApprovedTransactionsInput = {
@@ -602,6 +627,7 @@ export type UserCreateWithoutRejectedTransactionsInput = {
   updatedAt?: Date | string
   transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
   approvedTransactions?: Prisma.TransactionCreateNestedManyWithoutApprovedByUserInput
+  auditLogs?: Prisma.TransactionAuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutRejectedTransactionsInput = {
@@ -617,6 +643,7 @@ export type UserUncheckedCreateWithoutRejectedTransactionsInput = {
   updatedAt?: Date | string
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
   approvedTransactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  auditLogs?: Prisma.TransactionAuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutRejectedTransactionsInput = {
@@ -648,6 +675,7 @@ export type UserUpdateWithoutTransactionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvedTransactions?: Prisma.TransactionUpdateManyWithoutApprovedByUserNestedInput
   rejectedTransactions?: Prisma.TransactionUpdateManyWithoutRejectedByUserNestedInput
+  auditLogs?: Prisma.TransactionAuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTransactionsInput = {
@@ -663,6 +691,7 @@ export type UserUncheckedUpdateWithoutTransactionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvedTransactions?: Prisma.TransactionUncheckedUpdateManyWithoutApprovedByUserNestedInput
   rejectedTransactions?: Prisma.TransactionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  auditLogs?: Prisma.TransactionAuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserUpsertWithoutApprovedTransactionsInput = {
@@ -689,6 +718,7 @@ export type UserUpdateWithoutApprovedTransactionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
   rejectedTransactions?: Prisma.TransactionUpdateManyWithoutRejectedByUserNestedInput
+  auditLogs?: Prisma.TransactionAuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedTransactionsInput = {
@@ -704,6 +734,7 @@ export type UserUncheckedUpdateWithoutApprovedTransactionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
   rejectedTransactions?: Prisma.TransactionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  auditLogs?: Prisma.TransactionAuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserUpsertWithoutRejectedTransactionsInput = {
@@ -730,6 +761,7 @@ export type UserUpdateWithoutRejectedTransactionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
   approvedTransactions?: Prisma.TransactionUpdateManyWithoutApprovedByUserNestedInput
+  auditLogs?: Prisma.TransactionAuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRejectedTransactionsInput = {
@@ -745,6 +777,87 @@ export type UserUncheckedUpdateWithoutRejectedTransactionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
   approvedTransactions?: Prisma.TransactionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  auditLogs?: Prisma.TransactionAuditLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutAuditLogsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  fullName: string
+  houseNumber: string
+  role?: $Enums.UserRole
+  isActive?: boolean
+  avatarObjectKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
+  approvedTransactions?: Prisma.TransactionCreateNestedManyWithoutApprovedByUserInput
+  rejectedTransactions?: Prisma.TransactionCreateNestedManyWithoutRejectedByUserInput
+}
+
+export type UserUncheckedCreateWithoutAuditLogsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  fullName: string
+  houseNumber: string
+  role?: $Enums.UserRole
+  isActive?: boolean
+  avatarObjectKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
+  approvedTransactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedTransactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutRejectedByUserInput
+}
+
+export type UserCreateOrConnectWithoutAuditLogsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuditLogsInput, Prisma.UserUncheckedCreateWithoutAuditLogsInput>
+}
+
+export type UserUpsertWithoutAuditLogsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAuditLogsInput, Prisma.UserUncheckedUpdateWithoutAuditLogsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuditLogsInput, Prisma.UserUncheckedCreateWithoutAuditLogsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAuditLogsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAuditLogsInput, Prisma.UserUncheckedUpdateWithoutAuditLogsInput>
+}
+
+export type UserUpdateWithoutAuditLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  houseNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarObjectKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
+  approvedTransactions?: Prisma.TransactionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedTransactions?: Prisma.TransactionUpdateManyWithoutRejectedByUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAuditLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  houseNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarObjectKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
+  approvedTransactions?: Prisma.TransactionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedTransactions?: Prisma.TransactionUncheckedUpdateManyWithoutRejectedByUserNestedInput
 }
 
 
@@ -756,12 +869,14 @@ export type UserCountOutputType = {
   transactions: number
   approvedTransactions: number
   rejectedTransactions: number
+  auditLogs: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   transactions?: boolean | UserCountOutputTypeCountTransactionsArgs
   approvedTransactions?: boolean | UserCountOutputTypeCountApprovedTransactionsArgs
   rejectedTransactions?: boolean | UserCountOutputTypeCountRejectedTransactionsArgs
+  auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
 }
 
 /**
@@ -795,6 +910,13 @@ export type UserCountOutputTypeCountRejectedTransactionsArgs<ExtArgs extends run
   where?: Prisma.TransactionWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TransactionAuditLogWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -810,6 +932,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   transactions?: boolean | Prisma.User$transactionsArgs<ExtArgs>
   approvedTransactions?: boolean | Prisma.User$approvedTransactionsArgs<ExtArgs>
   rejectedTransactions?: boolean | Prisma.User$rejectedTransactionsArgs<ExtArgs>
+  auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -833,6 +956,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   transactions?: boolean | Prisma.User$transactionsArgs<ExtArgs>
   approvedTransactions?: boolean | Prisma.User$approvedTransactionsArgs<ExtArgs>
   rejectedTransactions?: boolean | Prisma.User$rejectedTransactionsArgs<ExtArgs>
+  auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -842,6 +966,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     transactions: Prisma.$TransactionPayload<ExtArgs>[]
     approvedTransactions: Prisma.$TransactionPayload<ExtArgs>[]
     rejectedTransactions: Prisma.$TransactionPayload<ExtArgs>[]
+    auditLogs: Prisma.$TransactionAuditLogPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1197,6 +1322,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   transactions<T extends Prisma.User$transactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   approvedTransactions<T extends Prisma.User$approvedTransactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$approvedTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   rejectedTransactions<T extends Prisma.User$rejectedTransactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$rejectedTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  auditLogs<T extends Prisma.User$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1653,6 +1779,30 @@ export type User$rejectedTransactionsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.TransactionScalarFieldEnum | Prisma.TransactionScalarFieldEnum[]
+}
+
+/**
+ * User.auditLogs
+ */
+export type User$auditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TransactionAuditLog
+   */
+  select?: Prisma.TransactionAuditLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TransactionAuditLog
+   */
+  omit?: Prisma.TransactionAuditLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TransactionAuditLogInclude<ExtArgs> | null
+  where?: Prisma.TransactionAuditLogWhereInput
+  orderBy?: Prisma.TransactionAuditLogOrderByWithRelationInput | Prisma.TransactionAuditLogOrderByWithRelationInput[]
+  cursor?: Prisma.TransactionAuditLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TransactionAuditLogScalarFieldEnum | Prisma.TransactionAuditLogScalarFieldEnum[]
 }
 
 /**

@@ -11,5 +11,6 @@
 export type * from './models/User'
 export type * from './models/PaymentType'
 export type * from './models/Transaction'
+export type * from './models/TransactionAuditLog'
 export type * from './models/TransactionPaymentType'
 export type * from './commonInputTypes'

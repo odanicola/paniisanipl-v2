@@ -25,6 +25,13 @@ enum TransactionStatus {
   rejected
 }
 
+// Transaction audit actions
+enum TransactionAuditAction {
+  created
+  approved
+  rejected
+}
+
 // User model represents a resident/account holder
 model User {
   id              String   @id @default(cuid())
@@ -38,8 +45,9 @@ model User {
 
   // Relationships
   transactions         Transaction[]
-  approvedTransactions Transaction[] @relation("ApprovedBy")
-  rejectedTransactions Transaction[] @relation("RejectedBy")
+  approvedTransactions Transaction[]         @relation("ApprovedBy")
+  rejectedTransactions Transaction[]         @relation("RejectedBy")
+  auditLogs            TransactionAuditLog[]
 
   // Timestamps
   createdAt DateTime @default(now())
@@ -80,7 +88,7 @@ model Transaction {
   receiptSize         Int
 
   // Status and audit trail
-  status     TransactionStatus @default(pending)
+  status TransactionStatus @default(pending)
 
   approvedBy String?
   approvedAt DateTime?
@@ -91,8 +99,6 @@ model Transaction {
   rejectionReason String? @db.Text
 
   // Relationships
-  // Do not cascade-delete financial transaction history
-  // when a user account is removed.
   user User @relation(fields: [userId], references: [id], onDelete: Restrict)
 
   approvedByUser User? @relation("ApprovedBy", fields: [approvedBy], references: [id], onDelete: SetNull)
@@ -100,6 +106,8 @@ model Transaction {
   rejectedByUser User? @relation("RejectedBy", fields: [rejectedBy], references: [id], onDelete: SetNull)
 
   paymentTypes TransactionPaymentType[]
+
+  auditLogs TransactionAuditLog[]
 
   // Timestamps
   createdAt DateTime @default(now())
@@ -109,6 +117,34 @@ model Transaction {
   @@index([userId])
   @@index([status])
   @@index([transferDate])
+  @@index([createdAt])
+}
+
+// TransactionAuditLog stores immutable transaction history
+model TransactionAuditLog {
+  id String @id @default(cuid())
+
+  transactionId String
+  actorId       String
+
+  action TransactionAuditAction
+
+  previousStatus TransactionStatus?
+  newStatus      TransactionStatus?
+
+  reason String? @db.Text
+
+  createdAt DateTime @default(now())
+
+  // Relationships
+  transaction Transaction @relation(fields: [transactionId], references: [id], onDelete: Restrict)
+
+  actor User @relation(fields: [actorId], references: [id], onDelete: Restrict)
+
+  // Indexes
+  @@index([transactionId])
+  @@index([actorId])
+  @@index([action])
   @@index([createdAt])
 }
 

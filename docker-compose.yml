@@ -43,6 +43,7 @@ services:
       DB_PASSWORD: paniisan_dev_password
       DB_NAME: paniisan
       OCR_SERVICE_URL: http://ocr:8000
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
     depends_on:
       db:
         condition: service_healthy

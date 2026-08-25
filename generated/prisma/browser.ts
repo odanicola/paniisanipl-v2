@@ -33,6 +33,11 @@ export type PaymentType = Prisma.PaymentTypeModel
  */
 export type Transaction = Prisma.TransactionModel
 /**
+ * Model TransactionAuditLog
+ * 
+ */
+export type TransactionAuditLog = Prisma.TransactionAuditLogModel
+/**
  * Model TransactionPaymentType
  * 
  */

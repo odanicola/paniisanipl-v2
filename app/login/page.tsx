@@ -31,7 +31,7 @@ export default function LoginPage() {
       return;
     }
 
-    router.push("/");
+    router.push("/dashboard");
     router.refresh();
   }
 
@@ -40,9 +40,7 @@ export default function LoginPage() {
       <div className="w-full max-w-md rounded-xl bg-white p-8 shadow">
         <h1 className="mb-2 text-2xl font-semibold">Login</h1>
 
-        <p className="mb-6 text-sm text-zinc-600">
-          Sign in to your Paniisan account.
-        </p>
+        <p className="mb-6 text-sm">Sign in to your Paniisan account.</p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
@@ -58,6 +56,7 @@ export default function LoginPage() {
               required
               autoComplete="email"
               className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none focus:border-zinc-500"
+              placeholder="Insert your email"
             />
           </div>
 
@@ -77,6 +76,7 @@ export default function LoginPage() {
               required
               autoComplete="current-password"
               className="w-full rounded-lg border border-zinc-300 px-3 py-2 outline-none focus:border-zinc-500"
+              placeholder="Insert your password"
             />
           </div>
 
